@@ -8,7 +8,7 @@
 #include <frc/smartdashboard/SmartDashboard.h>
 
 #include <frc2/command/CommandScheduler.h>
-#include <pathplanner/lib/auto/NamedCommands.h>
+// #include <pathplanner/lib/auto/NamedCommands.h>
 #include <memory>
 
 Robot::Robot() 
@@ -112,6 +112,11 @@ void Robot::AutonomousPeriodic()
 
 void Robot::AutonomousExit() {}
 
+void Robot::SimulationPeriodic() 
+{
+
+}
+
 void Robot::TeleopInit() {
     intakePivotTogglePressed = false;
     intakePivotToggle = false;
@@ -136,7 +141,7 @@ void Robot::TeleopPeriodic()
     BryceDrive();
     
 
-    SeccondDriveAim();
+    // SeccondDriveAim();
 
 
     intakeModule->Update();
@@ -196,7 +201,7 @@ void Robot::Test2()
 
 void Robot::TestPeriodic() 
 {
-    intakeModule->UpdateState(intakeModule->Intaking);
+    swerveDrive->Move(0, 1, 0);
 }
 
 void Robot::TestExit() 
