@@ -129,7 +129,7 @@ void Robot::TeleopPeriodic()
     // Read joystick (example: left stick for translation, right X for rotation)
     x = -driver1.GetRawAxis(0); // forward
     y = -driver1.GetRawAxis(1);  // strafe
-    rotation = -driver1.GetRawAxis(4); // rotation input
+    rotation = -driver1.GetRawAxis(2); // rotation input
 
     swerveDrive->Move(x, y, rotation);
     
@@ -141,7 +141,7 @@ void Robot::TeleopPeriodic()
     BryceDrive();
     
 
-    // SeccondDriveAim();
+    SeccondDriveAim();
 
 
     intakeModule->Update();
