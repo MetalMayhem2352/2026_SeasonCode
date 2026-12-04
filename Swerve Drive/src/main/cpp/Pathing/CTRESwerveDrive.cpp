@@ -1,11 +1,19 @@
 #include "Pathing/CTRESwerveDrive.h"
 #include "Pathing/TunerConstants.h"
+#include <frc/RobotBase.h>
 
 namespace Pathing
 {
     CTRESwerveDrive::CTRESwerveDrive()
     {
-
+        if (frc::RobotBase::IsSimulation()) 
+        {
+            for (int i = 0; i < 4; ++i) 
+            {
+                swerveDrive.GetModule(i).GetSteerMotor().GetSimState().SetMotorType(
+                    ctre::phoenix6::sim::TalonFXSimState::MotorType::KrakenX44);
+            }
+        }
 
         odometry = new Odometry(&swerveDrive, new ctre::phoenix6::hardware::Pigeon2(Constants::pigeonID, Constants::CANIVOUR_NAME));
     }
