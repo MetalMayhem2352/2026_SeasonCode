@@ -226,7 +226,7 @@ void Robot::BryceDrive()
     }
     
 
-    if (driver1.GetRawAxis(3)) // Right Trigger ################ Shoot 
+    if (driver1.GetRawAxis(4)) // Right Trigger ################ Shoot 
     {
         intakeModule->UpdateState(intakeModule->Shooting);
         funnelModule->UpdateState(funnelModule->Feed);
@@ -240,7 +240,7 @@ void Robot::BryceDrive()
 
         // turretModule->UpdateState(turretModule->PassRight);
     }
-    else if (driver1.GetRawAxis(2)) // Left Trigger ################ Intake 
+    else if (driver1.GetRawAxis(3)) // Left Trigger ################ Intake 
     {
         intakeModule->UpdateState(intakeModule->Intaking);
         funnelModule->UpdateState(funnelModule->Idle);
@@ -302,7 +302,7 @@ void Robot::BryceDrive()
         shooterModule->Stop();
     }
 
-    if (!driver1.GetRawAxis(3) && isShooting)
+    if (!driver1.GetRawAxis(4) && isShooting)
     {
         isShooting = false;
     }
