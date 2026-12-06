@@ -43,7 +43,7 @@ def includeDesktopSupport = true
 // In your robot project's build.gradle:
 // Set to true to run simulation in debug mode
 
-wpi.sim.envVar("HALSIM_EXTENSIONS", "C:\\Rototics\\FRC\\Libs\\halsim_bananasim.dll;${buildDir}\\jni\\release\\halsim_gui.dll;${buildDir}\\jni\\release\\halsim_ds_socket.dll")
+wpi.sim.envVar("HALSIM_EXTENSIONS", "C:\\Rototics\\FRC\\Libs\\halsim_bananasim.dll;${buildDir}\\install\\frcUserProgram\\windowsx86-64\\debug\\lib\\halsim_guid.dll;${buildDir}\\install\\frcUserProgram\\windowsx86-64\\debug\\lib\\halsim_ds_socketd.dll")
 wpi.sim.envVar("HALSIMWS_HOST", "127.0.0.1")
 wpi.sim.envVar("HALSIMWS_PORT", "3300")
 wpi.sim.addWebsocketsClient().defaultEnabled = true
