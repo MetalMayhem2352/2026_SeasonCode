@@ -23,10 +23,6 @@
 class Robot : public frc::TimedRobot 
 {
     private:
-        // ctre::phoenix6::hardware::TalonFX* frontRight;
-        // ctre::phoenix6::hardware::TalonFX* frontLeft;
-        // ctre::phoenix6::hardware::TalonFX* backRight;
-        // ctre::phoenix6::hardware::TalonFX* backLeft;
         
         Pathing::CTRESwerveDrive* swerveDrive;
         Pathing::Odometry* odometry;

@@ -79,7 +79,7 @@ public:
 
     // Theoretical free speed (m/s) at 12 V applied output;
     // This needs to be tuned to your individual robot
-    static constexpr units::meters_per_second_t kSpeedAt12Volts = 4.0_mps;
+    static constexpr units::meters_per_second_t kSpeedAt12Volts = 5.85_mps;
     static constexpr units::turns_per_second_t kRotationSpeedAt12Volts = 2.1_tps;
 
 private:

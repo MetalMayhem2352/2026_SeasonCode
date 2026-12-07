@@ -27,7 +27,7 @@ namespace Core
     {
         return deltaTimeSecconds;
     }
-    double Timer::GetStartTime()
+    double Timer::TimeSinceStart()
     {
         time_point currentTime = clock::now();
         std::chrono::duration<double> deltaTime = currentTime - startTime;

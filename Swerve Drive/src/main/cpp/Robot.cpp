@@ -121,6 +121,7 @@ void Robot::TeleopInit() {
     intakePivotTogglePressed = false;
     intakePivotToggle = false;
     
+    
 }
 
 void Robot::TeleopPeriodic() 
@@ -157,6 +158,8 @@ void Robot::TeleopExit()
 void Robot::TestInit() 
 {
     odometry->ResetPose(frc::Pose2d(2_m, 4_m, frc::Rotation2d(0_deg)));
+    
+    autoTimer->Reset();
 }
 
 void Robot::Test2()
@@ -186,11 +189,11 @@ void Robot::Test2()
     if (isPreparingShooting)
     {
         timer->Update();
-        if (timer->GetStartTime() > 3 && timer->GetStartTime() < 10)
+        if (timer->TimeSinceStart() > 3 && timer->TimeSinceStart() < 10)
         {
             funnelModule->UpdateState(funnelModule->Feed);
         }
-        else if (timer->GetStartTime() > 10)
+        else if (timer->TimeSinceStart() > 10)
         {
             funnelModule->UpdateState(funnelModule->Idle);
             shooterModule->Stop();
@@ -201,7 +204,20 @@ void Robot::Test2()
 
 void Robot::TestPeriodic() 
 {
-    swerveDrive->Move(0, 1, 0);
+    autoTimer->Update();
+
+    if (autoTimer->TimeSinceStart() < 3.0)
+    {
+        swerveDrive->Move(0.5, 0, 1);
+    }
+    else if (autoTimer->TimeSinceStart() < 8.0)
+    {
+        swerveDrive->Move(-0.5, -0.1, 1);
+    }
+    else if (autoTimer->TimeSinceStart() < 19.0)
+    {
+        swerveDrive->Move(0, 0, -1);
+    }
 }
 
 void Robot::TestExit() 
@@ -486,7 +502,7 @@ void Robot::BumpAuto()
 
     shooterModule->ShootAtDistance(0.8);
 
-    if (autoTimer->GetStartTime() > 3)
+    if (autoTimer->TimeSinceStart() > 3)
     {
         funnelModule->UpdateState(funnelModule->Feed);
         intakeModule->UpdateState(intakeModule->IntakeAndShoot);
@@ -504,7 +520,7 @@ void Robot::TrenchAuto()
     shooterModule->MoveHood(10);
     shooterModule->ShootAtDistance(1);
 
-    if (autoTimer->GetStartTime() > 3)
+    if (autoTimer->TimeSinceStart() > 3)
     {
         funnelModule->UpdateState(funnelModule->Feed);
         intakeModule->UpdateState(intakeModule->IntakeAndShoot);
@@ -517,7 +533,7 @@ void Robot::HubAuto()
 {
     autoTimer->Update();
 
-    if (autoTimer->GetStartTime() < 0.5)
+    if (autoTimer->TimeSinceStart() < 0.5)
     {
         swerveDrive->Move(0, -0.25, 0);
     }
@@ -531,7 +547,7 @@ void Robot::HubAuto()
     shooterModule->MoveHood(0);
     shooterModule->ShootAtDistance(0.8);
 
-    if (autoTimer->GetStartTime() > 3)
+    if (autoTimer->TimeSinceStart() > 3)
     {
         funnelModule->UpdateState(funnelModule->Feed);
         intakeModule->UpdateState(intakeModule->IntakeAndShoot);

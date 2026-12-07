@@ -21,7 +21,7 @@ namespace Core
 
         void Update();
         double GetDeltaTime();
-        double GetStartTime();
+        double TimeSinceStart();
         void Reset();
     }; 
 }
