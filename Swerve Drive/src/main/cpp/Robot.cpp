@@ -40,7 +40,6 @@ Robot::Robot()
     m_calibration.Init();
 }
 
-
 Robot::~Robot() 
 {
     delete(swerveDrive);
@@ -67,11 +66,7 @@ void Robot::RobotPeriodic()
 void Robot::DisabledInit() 
 {
     m_calibration.DisabledInit();
-
-    networkTableModule->Update();
 }
-
-void Robot::DisabledInit() {}
 
 void Robot::DisabledPeriodic() 
 {
