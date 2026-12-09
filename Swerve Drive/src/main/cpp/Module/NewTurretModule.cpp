@@ -64,6 +64,10 @@ namespace Modules
         frc::Pose2d targetPosition;
         switch (currentState)
         {
+            case Idle:
+                turret_motor->Set(0);
+				return;
+                break;
             case Shoot:
                 targetPosition = Constants::goalPosition;
                 break;

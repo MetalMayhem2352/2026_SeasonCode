@@ -12,8 +12,9 @@ namespace Modules
         public:
             enum State
             {
-                Up = 0,
-                Down = 1,
+                Idle = 0,
+                Up = 1,
+                Down = 2,
             };
         private:
 

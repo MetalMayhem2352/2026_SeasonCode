@@ -26,7 +26,7 @@
 class RobotCalibration
 {
 public:
-    RobotCalibration(Pathing::CTRESwerveDrive*, Pathing::Odometry*, Modules::FunnelModule*, Modules::IntakeModule*, Modules::ShooterModule*, Modules::NewTurretModule*, Modules::BasketModule*);
+    RobotCalibration(Pathing::CTRESwerveDrive* swerveDrive, Pathing::Odometry* odometery, Modules::FunnelModule* funnelModule, Modules::IntakeModule* intakeModule, Modules::ShooterModule* shooterModule, Modules::NewTurretModule* turretModule, Modules::BasketModule* basketModule);
 
     /**
      * @brief Starts the NT4 /BananaCal v2 server, binds SafeStop, and registers all tests.
@@ -49,6 +49,8 @@ public:
     FRCBananaSim::RobotIntegration::BananaCalibrationAgent& Agent() { return m_calAgent; }
 
 private:
+    enum class ActiveTarget { None, Intake, IntakePivot, Shooter, Turret, Swerve, Basket, Funnel };
+
     void RegisterTests();
     void SafeStopAll();
     void PopulateSample(FRCBananaSim::RobotIntegration::CalibrationLogSample& outSample);
@@ -62,5 +64,6 @@ private:
     Modules::NewTurretModule* turretModule;
     Modules::BasketModule* basketModule;
 
+    ActiveTarget m_activeTarget = ActiveTarget::None;
     FRCBananaSim::RobotIntegration::BananaCalibrationAgent m_calAgent;
 };

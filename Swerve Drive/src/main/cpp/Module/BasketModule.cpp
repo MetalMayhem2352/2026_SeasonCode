@@ -16,6 +16,12 @@ namespace Modules
         currentState = newState;
         switch (newState)
         {
+            case State::Idle:
+            {
+                left.Set(0);
+                right.Set(0);
+                break;
+            }
             case State::Up:
             {
                 Move(Constants::Basket::UP_POSITION);
@@ -26,7 +32,6 @@ namespace Modules
                 Move(Constants::Basket::DOWN_POSITION);
                 break;
             }
-            
         }   
     }
     BasketModule::State BasketModule::GetState()

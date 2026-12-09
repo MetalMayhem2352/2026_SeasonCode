@@ -16,10 +16,15 @@
 
 using namespace FRCBananaSim::RobotIntegration;
 
-RobotCalibration::RobotCalibration(IntakeSubsystem& intake, ShooterSubsystem& shooter)
-    : m_intake(intake),
-      m_shooter(shooter),
-      m_calAgent("My2026Robot", frc::RobotBase::IsSimulation())
+RobotCalibration::RobotCalibration(Pathing::CTRESwerveDrive* swerveDrive, Pathing::Odometry* odometry, Modules::FunnelModule* funnelModule, Modules::IntakeModule* intakeModule, Modules::ShooterModule* shooterModule, Modules::NewTurretModule* turretModule, Modules::BasketModule* basketModule)
+    : swerveDrive(swerveDrive),
+      odometry(odometry),
+      funnelModule(funnelModule),
+      intakeModule(intakeModule),
+      shooterModule(shooterModule),
+      turretModule(turretModule),
+      basketModule(basketModule),
+      m_calAgent("Raven", frc::RobotBase::IsSimulation())
 {
 }
 
@@ -51,20 +56,45 @@ void RobotCalibration::DisabledInit()
 
 void RobotCalibration::SafeStopAll()
 {
-    // Stop all calibrated subsystems immediately on abort, disable, or watchdog timeout.
-    // m_intake.Stop();
-    // m_shooter.Stop();
+    swerveDrive->Move(0, 0, 0);
+    funnelModule->UpdateState(funnelModule->Idle);
+    intakeModule->UpdateState(intakeModule->Idle);
+    intakeModule->SetPivot(intakeModule->IdleMotors);
+    shooterModule->Stop();
+    turretModule->UpdateState(turretModule->Idle);
+    basketModule->UpdateState(basketModule->Idle);
 }
 
 void RobotCalibration::PopulateSample(CalibrationLogSample& outSample)
 {
     outSample.batteryVoltageV = frc::RobotController::GetBatteryVoltage().value();
 
-    // Populate mechanism / swerve / chassis channels from whichever subsystems are wired up:
-    // outSample.mechCmd.SetVoltage(m_intake.GetAppliedVolts());
-    // outSample.mechPosSI = m_intake.GetPositionRad();
-    // outSample.mechVelSI = m_intake.GetVelocityRadPerSec();
-    // outSample.mechCurrentA = m_intake.GetStatorCurrentAmps();
+    switch (m_activeTarget)
+    {
+    case ActiveTarget::Intake:
+        // Populate primary mechanism channels for the active Intake test:
+        // outSample.mechCmd.SetVoltage(m_intake.GetAppliedVolts());
+        // outSample.mechPosSI = m_intake.GetPositionRad();
+        // outSample.mechVelSI = m_intake.GetVelocityRadPerSec();
+        // outSample.mechCurrentA = m_intake.GetStatorCurrentAmps();
+        break;
+
+    case ActiveTarget::Shooter:
+        // Populate primary mechanism channels for the active Shooter test:
+        // outSample.mechCmd.SetVoltage(m_shooter.GetAppliedVolts());
+        // outSample.mechPosSI = m_shooter.GetPositionRad();
+        // outSample.mechVelSI = m_shooter.GetVelocityRadPerSec();
+        // outSample.mechCurrentA = m_shooter.GetStatorCurrentAmps();
+        break;
+
+    case ActiveTarget::Swerve:
+        // Populate steerCmds[0..3], driveCmds[0..3], steerPosRad[0..3], drivePosRad[0..3], etc.
+        break;
+
+    case ActiveTarget::None:
+    default:
+        break;
+    }
 }
 
 void RobotCalibration::RegisterTests()

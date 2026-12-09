@@ -18,6 +18,7 @@ namespace Modules
         public:
             enum State
             {
+				Idle,
                 Shoot,
                 PassLeft,
                 PassRight,
