@@ -1,0 +1,66 @@
+/**
+ * @file RobotCalibration.h
+ * @brief Dedicated calibration setup wrapper that keeps Robot.h / Robot.cpp clean.
+ *
+ * Drop this file alongside RobotCalibration.cpp and BananaCalibrationAgent.h into your
+ * WPILib C++ robot project. Replace the example subsystem references (IntakeSubsystem,
+ * ShooterSubsystem) with your team's real subsystems, then call Init(), Periodic(), and
+ * DisabledInit() from Robot.cpp.
+ */
+
+#pragma once
+
+#include "Sim/BananaCalibrationAgent.h"
+
+#include <networktables/NetworkTableInstance.h>
+
+#include "Pathing/CTRESwerveDrive.h"
+
+#include "Modules/FunnelModule.h"
+#include "Modules/IntakeModule.h"
+#include "Modules/ShooterModule.h"
+#include "Modules/NewTurretModule.h"
+#include "Modules/NetworkTableModule.h"
+#include "Modules/BasketModule.h"
+
+class RobotCalibration
+{
+public:
+    RobotCalibration(Pathing::CTRESwerveDrive*, Pathing::Odometry*, Modules::FunnelModule*, Modules::IntakeModule*, Modules::ShooterModule*, Modules::NewTurretModule*, Modules::BasketModule*);
+
+    /**
+     * @brief Starts the NT4 /BananaCal v2 server, binds SafeStop, and registers all tests.
+     * Call once in Robot::RobotInit().
+     */
+    void Init(nt::NetworkTableInstance ntInst = nt::NetworkTableInstance::GetDefault());
+
+    /**
+     * @brief Polls NT4 calibration commands, updates telemetry, and enforces mode/heartbeat interlocks.
+     * Call every cycle in Robot::RobotPeriodic().
+     */
+    void Periodic();
+
+    /**
+     * @brief Disarms any active calibration run when leaving Test mode or disabling.
+     * Call in Robot::DisabledInit() (and optionally AutonomousInit() / TeleopInit()).
+     */
+    void DisabledInit();
+
+    FRCBananaSim::RobotIntegration::BananaCalibrationAgent& Agent() { return m_calAgent; }
+
+private:
+    void RegisterTests();
+    void SafeStopAll();
+    void PopulateSample(FRCBananaSim::RobotIntegration::CalibrationLogSample& outSample);
+
+    Pathing::CTRESwerveDrive* swerveDrive;
+    Pathing::Odometry* odometry;
+    
+    Modules::FunnelModule* funnelModule;
+    Modules::IntakeModule* intakeModule;
+    Modules::ShooterModule* shooterModule;
+    Modules::NewTurretModule* turretModule;
+    Modules::BasketModule* basketModule;
+
+    FRCBananaSim::RobotIntegration::BananaCalibrationAgent m_calAgent;
+};

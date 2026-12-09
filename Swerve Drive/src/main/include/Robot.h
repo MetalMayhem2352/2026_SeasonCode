@@ -19,18 +19,21 @@
 #include "Modules/NetworkTableModule.h"
 #include "Modules/BasketModule.h"
 
+#include "Sim/RobotCalibration.h"
+
 
 class Robot : public frc::TimedRobot 
 {
     private:
-        
+    
+
         Pathing::CTRESwerveDrive* swerveDrive;
         Pathing::Odometry* odometry;
 
         Modules::FunnelModule* funnelModule;
         Modules::IntakeModule* intakeModule;
         Modules::ShooterModule* shooterModule;
-        // Modules::NewTurretModule* turretModule;
+        Modules::NewTurretModule* turretModule;
         Modules::BasketModule* basketModule;
 
         Modules::NetworkTableModule* networkTableModule;
@@ -70,23 +73,33 @@ class Robot : public frc::TimedRobot
         const std::string kAutoNameHub = "Hub";
         std::string m_autoSelected;
 
+
+        
+        RobotCalibration m_calibration{swerveDrive, odometry, funnelModule, intakeModule, shooterModule, turretModule, basketModule};
+
     public:
         Robot();
         ~Robot();
 
         void RobotPeriodic() override;
         void DisabledInit() override;
+
+        void DisabledInit() override;
         void DisabledPeriodic() override;
         void DisabledExit() override;
+        
         void AutonomousInit() override;
         void AutonomousPeriodic() override;
         void AutonomousExit() override;
+        
         void TeleopInit() override;
         void TeleopPeriodic() override;
         void TeleopExit() override;
+        
         void TestInit() override;
         void TestPeriodic() override;
         void TestExit() override;
+        
         void SimulationPeriodic() override;
 
         void BryceDrive();

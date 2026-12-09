@@ -22,7 +22,7 @@ Robot::Robot()
     funnelModule = new Modules::FunnelModule();
     intakeModule = new Modules::IntakeModule();
     shooterModule = new Modules::ShooterModule();
-    // turretModule = new Modules::NewTurretModule();
+    turretModule = new Modules::NewTurretModule();
     basketModule = new Modules::BasketModule();
 
 
@@ -35,9 +35,9 @@ Robot::Robot()
     m_chooser.AddOption(kAutoNameHub, kAutoNameHub);
     frc::SmartDashboard::PutData("Auto Modes", &m_chooser);
 
-
-
     swerveDrive->ResetYaw();
+
+    m_calibration.Init();
 }
 
 
@@ -57,14 +57,16 @@ Robot::~Robot()
     delete(autoTimer);
 }
 
-int i = 0;
 void Robot::RobotPeriodic() 
 {
-    i++;
+    m_calibration.Periodic();
 
-    if (i % 50 == 0)
-    {
-    }
+    networkTableModule->Update();
+}
+
+void Robot::DisabledInit() 
+{
+    m_calibration.DisabledInit();
 
     networkTableModule->Update();
 }
@@ -157,10 +159,19 @@ void Robot::TeleopExit()
 
 void Robot::TestInit() 
 {
-    odometry->ResetPose(frc::Pose2d(2_m, 4_m, frc::Rotation2d(0_deg)));
     
-    autoTimer->Reset();
 }
+
+void Robot::TestPeriodic() 
+{
+    
+}
+
+void Robot::TestExit() 
+{
+
+}
+
 
 void Robot::Test2()
 {
@@ -200,29 +211,6 @@ void Robot::Test2()
             isPreparingShooting = false;
         }
     }
-}
-
-void Robot::TestPeriodic() 
-{
-    autoTimer->Update();
-
-    if (autoTimer->TimeSinceStart() < 3.0)
-    {
-        swerveDrive->Move(0.5, 0, 1);
-    }
-    else if (autoTimer->TimeSinceStart() < 8.0)
-    {
-        swerveDrive->Move(-0.5, -0.1, 1);
-    }
-    else if (autoTimer->TimeSinceStart() < 19.0)
-    {
-        swerveDrive->Move(0, 0, -1);
-    }
-}
-
-void Robot::TestExit() 
-{
-
 }
 
 
