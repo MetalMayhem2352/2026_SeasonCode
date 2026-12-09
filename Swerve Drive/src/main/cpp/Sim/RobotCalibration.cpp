@@ -314,6 +314,8 @@ void RobotCalibration::RegisterSwerveTests()
         spec.minDurationS = kSwerveSequenceS;
         spec.maxDurationS = 20.0;
         spec.defaultLimits.maxAbsCurrentA = 180.0;
+        spec.defaultLimits.maxAbsSteerVoltageV = 16.0;
+        spec.defaultLimits.maxAbsDriveVoltageV = 16.0;
         spec.args.push_back(CalibrationActionArgSpec::DoubleArg(
             "driveSpeedMps", 1.0, 0.2, 2.5, "m/s", "Translation speed for drive/strafe phases"));
         spec.args.push_back(CalibrationActionArgSpec::DoubleArg(
@@ -368,6 +370,8 @@ void RobotCalibration::RegisterSwerveTests()
         spec.minDurationS = kSteerStepSequenceS;
         spec.maxDurationS = 20.0;
         spec.defaultLimits.maxAbsCurrentA = 180.0;
+        spec.defaultLimits.maxAbsSteerVoltageV = 16.0;
+        spec.defaultLimits.maxAbsDriveVoltageV = 16.0;
         spec.args.push_back(CalibrationActionArgSpec::DoubleArg(
             "driveSpeedMps", 0.6, 0.2, 1.5, "m/s", "Translation speed during direction steps"));
 

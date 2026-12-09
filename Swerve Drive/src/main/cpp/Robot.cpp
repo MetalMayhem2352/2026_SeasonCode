@@ -162,7 +162,7 @@ void Robot::TestInit()
 
 void Robot::TestPeriodic() 
 {
-    
+    intakeModule->Update();
 }
 
 void Robot::TestExit() 
