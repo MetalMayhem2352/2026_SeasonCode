@@ -39,6 +39,7 @@ namespace Pathing
             double GetYaw();
 
             Odometry* GetOdometery();
-        
+
+            TunerSwerveDrivetrain& GetDrivetrain();
     };
 }

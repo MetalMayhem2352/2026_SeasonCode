@@ -47,4 +47,9 @@ namespace Pathing
     {
         return odometry;
     }
+
+    TunerSwerveDrivetrain& CTRESwerveDrive::GetDrivetrain() 
+    { 
+        return swerveDrive; 
+    }
 }

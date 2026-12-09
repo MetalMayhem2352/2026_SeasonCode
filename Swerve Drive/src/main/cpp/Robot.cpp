@@ -37,6 +37,9 @@ Robot::Robot()
 
     swerveDrive->ResetYaw();
 
+    m_calibration.Bind(swerveDrive, odometry, funnelModule, intakeModule,
+                   shooterModule, turretModule, basketModule);
+
     m_calibration.Init();
 }
 

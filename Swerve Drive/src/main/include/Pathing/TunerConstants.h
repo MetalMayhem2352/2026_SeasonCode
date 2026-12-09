@@ -87,10 +87,11 @@ private:
     // This may need to be tuned to your individual robot
     static constexpr units::scalar_t kCoupleRatio = 3.375;
 
+public:
     static constexpr units::scalar_t kDriveGearRatio = 5.2734375;
     static constexpr units::scalar_t kSteerGearRatio = 26.09090909090909;
     static constexpr units::inch_t kWheelRadius = 2_in;
-
+private:
     static constexpr bool kInvertLeftSide = false;
     static constexpr bool kInvertRightSide = true;
 
