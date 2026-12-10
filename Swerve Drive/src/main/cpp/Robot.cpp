@@ -157,12 +157,25 @@ void Robot::TeleopExit()
 
 void Robot::TestInit() 
 {
-    
+    autoTimer->Reset();
 }
 
 void Robot::TestPeriodic() 
 {
-    intakeModule->Update();
+    autoTimer->Update();
+
+    if (autoTimer->TimeSinceStart() < 3.0)
+    {
+        swerveDrive->Move(0.5, 0, 1);
+    }
+    else if (autoTimer->TimeSinceStart() < 8.0)
+    {
+        swerveDrive->Move(-0.5, -0.1, 1);
+    }
+    else if (autoTimer->TimeSinceStart() < 19.0)
+    {
+        swerveDrive->Move(0, 0, -1);
+    }
 }
 
 void Robot::TestExit() 
