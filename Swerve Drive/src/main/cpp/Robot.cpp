@@ -128,9 +128,9 @@ void Robot::TeleopPeriodic()
 {
 
     // Read joystick (example: left stick for translation, right X for rotation)
-    x = -driver1.GetRawAxis(0); // forward
-    y = -driver1.GetRawAxis(1);  // strafe
-    rotation = -driver1.GetRawAxis(2); // rotation input
+    x = -driver1.GetRawAxis(0); // strafe
+    y = -driver1.GetRawAxis(1);  // forward
+    rotation = -driver1.GetRawAxis(4); // rotation input
 
     swerveDrive->Move(x, y, rotation);
     
@@ -228,7 +228,7 @@ void Robot::BryceDrive()
     }
     
 
-    if (driver1.GetRawAxis(4) > 0) // Right Trigger ################ Shoot 
+    if (driver1.GetRawAxis(3) > 0) // Right Trigger ################ Shoot 
     {
         intakeModule->UpdateState(intakeModule->Shooting);
         funnelModule->UpdateState(funnelModule->Feed);
@@ -242,7 +242,7 @@ void Robot::BryceDrive()
 
         // turretModule->UpdateState(turretModule->PassRight);
     }
-    else if (driver1.GetRawAxis(3) > 0) // Left Trigger ################ Intake 
+    else if (driver1.GetRawAxis(2) > 0) // Left Trigger ################ Intake 
     {
         intakeModule->UpdateState(intakeModule->Intaking);
         funnelModule->UpdateState(funnelModule->Idle);
@@ -304,7 +304,7 @@ void Robot::BryceDrive()
         shooterModule->Stop();
     }
 
-    if (!driver1.GetRawAxis(4) > 0 && isShooting)
+    if (!driver1.GetRawAxis(3) > 0 && isShooting)
     {
         isShooting = false;
     }

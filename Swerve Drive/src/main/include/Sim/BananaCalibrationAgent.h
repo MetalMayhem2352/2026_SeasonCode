@@ -282,8 +282,8 @@ namespace FRCBananaSim::RobotIntegration
         double maxAbsVelocitySI = std::numeric_limits<double>::infinity();
         double maxAbsCurrentA = 120.0;
         double minBatteryVoltageV = 6.5;
-        double maxAbsSteerVoltageV = 12.0;
-        double maxAbsDriveVoltageV = 12.0;
+        double maxAbsSteerVoltageV = 16.0; // above max supply; Phoenix saturates at battery voltage
+        double maxAbsDriveVoltageV = 16.0;
     };
 
     struct CalibrationActionSpec
@@ -1099,6 +1099,11 @@ namespace FRCBananaSim::RobotIntegration
                 const std::string respJson = HandleCommand(cmdObj, nowS, hw, chunksToSend);
 
                 const std::string type = cmdObj.GetString("type");
+                if (type == "START_ACTION" && m_state == SupervisorState::Running && readSensors)
+                {
+                    hw.sensors = CalibrationLogSample{};
+                    readSensors(hw.sensors);
+                }
                 if (type == "REQUEST_BUNDLE_INFO" && m_hasBundle)
                 {
                     m_transferMetaPub.Set(BuildBundleMetaJson());

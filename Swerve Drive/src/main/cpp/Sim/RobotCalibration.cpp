@@ -221,8 +221,7 @@ void RobotCalibration::PopulateSwerveSample(CalibrationLogSample& outSample)
         outSample.driveCmds[i].SetVoltage(driveMotor.GetMotorVoltage().GetValueAsDouble());
         outSample.steerPosRad[i] = state.ModuleStates[i].angle.Radians().value();
         outSample.steerVelRadps[i] =
-            steerMotor.GetVelocity().GetValueAsDouble() * kTwoPi /
-            TunerConstants::kSteerGearRatio.value();
+            steerMotor.GetVelocity().GetValueAsDouble() * kTwoPi;
         outSample.drivePosRad[i] =
             driveMotor.GetPosition().GetValueAsDouble() * kTwoPi /
             TunerConstants::kDriveGearRatio.value();
