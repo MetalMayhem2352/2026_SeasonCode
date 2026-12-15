@@ -102,6 +102,8 @@ class Robot : public frc::TimedRobot
         void SimulationPeriodic() override;
 
         void BryceDrive();
+        void BryceDrivePS4();
+        
         void GabeDrive();
         void AsherDrive();
         void SeccondDriveAim();

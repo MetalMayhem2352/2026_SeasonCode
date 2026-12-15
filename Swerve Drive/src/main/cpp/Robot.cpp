@@ -127,19 +127,12 @@ void Robot::TeleopInit() {
 void Robot::TeleopPeriodic() 
 {
 
-    // Read joystick (example: left stick for translation, right X for rotation)
-    x = -driver1.GetRawAxis(0); // strafe
-    y = -driver1.GetRawAxis(1);  // forward
-    rotation = -driver1.GetRawAxis(4); // rotation input
-
-    swerveDrive->Move(x, y, rotation);
     
-    swerveDrive->Update();
     
 
     // ################################################ EDIT DRIVER HERE ################################################
 
-    BryceDrive();
+    BryceDrivePS4();
     
 
     SeccondDriveAim();
@@ -162,20 +155,10 @@ void Robot::TestInit()
 
 void Robot::TestPeriodic() 
 {
-    autoTimer->Update();
+    timer->Update();
+    turretModule->Rotate(45.0);
 
-    if (autoTimer->TimeSinceStart() < 3.0)
-    {
-        swerveDrive->Move(0.5, 0, 1);
-    }
-    else if (autoTimer->TimeSinceStart() < 8.0)
-    {
-        swerveDrive->Move(-0.5, -0.1, 1);
-    }
-    else if (autoTimer->TimeSinceStart() < 19.0)
-    {
-        swerveDrive->Move(0, 0, -1);
-    }
+    // turretModule->Update(timer->GetDeltaTime());
 }
 
 void Robot::TestExit() 
@@ -227,6 +210,15 @@ void Robot::Test2()
 
 void Robot::BryceDrive() 
 {
+    // Read joystick (example: left stick for translation, right X for rotation)
+    x = -driver1.GetRawAxis(0); // strafe
+    y = -driver1.GetRawAxis(1);  // forward
+    rotation = -driver1.GetRawAxis(4); // rotation input
+
+    swerveDrive->Move(x, y, rotation);
+    
+    swerveDrive->Update();
+
     if (driver1.GetRawButtonPressed(3))
     {
         isPreparingShooting = true;
@@ -234,7 +226,7 @@ void Robot::BryceDrive()
 
 
     // RIght Bottom Pattle: Intake Out
-    if (driver1.GetPOV() == 90)
+    if (driver1.GetPOV(90))
     {
         swerveDrive->ResetYaw();
         odometry->ResetPose(frc::Pose2d(18_in, 15.5_in, frc::Rotation2d(0_deg)));
@@ -323,6 +315,115 @@ void Robot::BryceDrive()
     }
 
 }
+
+void Robot::BryceDrivePS4() 
+{
+    // Read joystick (example: left stick for translation, right X for rotation)
+    x = -driver1.GetRawAxis(0); // strafe
+    y = -driver1.GetRawAxis(1);  // forward
+    rotation = -driver1.GetRawAxis(2); // rotation input
+
+    swerveDrive->Move(x, y, rotation);
+    
+    swerveDrive->Update();
+
+    if (driver1.GetRawButtonPressed(3))
+    {
+        isPreparingShooting = true;
+    }
+
+
+    // RIght Bottom Pattle: Intake Out
+    if (driver1.GetPOV(90))
+    {
+        swerveDrive->ResetYaw();
+        odometry->ResetPose(frc::Pose2d(18_in, 15.5_in, frc::Rotation2d(0_deg)));
+    }
+    
+
+    if (driver1.GetRawAxis(4) > -0.5) // Right Trigger ################ Shoot 
+    {
+        intakeModule->UpdateState(intakeModule->Shooting);
+        funnelModule->UpdateState(funnelModule->Feed);
+        
+        // turretModule->UpdateState(turretModule->Shoot);
+    }
+    else if (driver1.GetRawButton(6)) // Right Bumper ################ Pass
+    {
+        intakeModule->UpdateState(intakeModule->Shooting);
+        funnelModule->UpdateState(funnelModule->Feed);
+
+        // turretModule->UpdateState(turretModule->PassRight);
+    }
+    else if (driver1.GetRawAxis(3) > -0.5) // Left Trigger ################ Intake 
+    {
+        intakeModule->UpdateState(intakeModule->Intaking);
+        funnelModule->UpdateState(funnelModule->Idle);
+    }
+    else if (driver1.GetRawButton(5)) // Left Bumper ################ Outake
+    {
+        intakeModule->UpdateState(intakeModule->Outaking);
+        funnelModule->UpdateState(funnelModule->Unjam);
+    }
+    else
+    {
+        intakeModule->UpdateState(intakeModule->Idle);
+        funnelModule->UpdateState(funnelModule->Idle);
+    }
+
+    if (driver1.GetRawButtonPressed(1))
+    {
+        armUp = !armUp;
+        if (armUp)
+        {
+            basketModule->UpdateState(basketModule->Up);
+        }
+        else
+        {
+            basketModule->UpdateState(basketModule->Down);
+        }
+    }
+    
+    if (driver1.GetRawButtonPressed(2)) 
+    {
+        intakePivotToggle = !intakePivotToggle;
+        intakePivotTogglePressed = true;
+    }
+
+    if (intakePivotTogglePressed)
+    {
+        if (intakePivotToggle)
+        {
+            intakeModule->SetPivot(intakeModule->Half);
+        }
+        else
+        {
+            intakeModule->SetPivot(intakeModule->Down);
+        }
+    }
+
+    if (driver1.GetRawButtonPressed(4))
+    {
+        intakePivotTogglePressed = false;
+        intakeModule->SetPivot(intakeModule->Up);
+    }
+
+    if (isPreparingShooting)
+    {
+        shooterModule->ShootAtDistance(shooterPower);
+    }
+    else
+    {
+        shooterModule->Stop();
+    }
+
+    if (!driver1.GetRawAxis(4) > 0 && isShooting)
+    {
+        isShooting = false;
+    }
+
+}
+
 
 void Robot::GabeDrive() 
 {
