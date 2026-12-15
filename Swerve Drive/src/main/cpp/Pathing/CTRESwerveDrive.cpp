@@ -15,7 +15,7 @@ namespace Pathing
             }
         }
 
-        odometry = new Odometry(&swerveDrive, new ctre::phoenix6::hardware::Pigeon2(Constants::pigeonID, Constants::CANIVOUR_NAME));
+        odometry = new Odometry(&swerveDrive, &swerveDrive.GetPigeon2());
     }
     
     CTRESwerveDrive::~CTRESwerveDrive()

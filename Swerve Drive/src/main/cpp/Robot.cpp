@@ -226,7 +226,7 @@ void Robot::BryceDrive()
 
 
     // RIght Bottom Pattle: Intake Out
-    if (driver1.GetPOV(90))
+    if (driver1.GetPOV() == 90)
     {
         swerveDrive->ResetYaw();
         odometry->ResetPose(frc::Pose2d(18_in, 15.5_in, frc::Rotation2d(0_deg)));
@@ -334,7 +334,7 @@ void Robot::BryceDrivePS4()
 
 
     // RIght Bottom Pattle: Intake Out
-    if (driver1.GetPOV(90))
+    if (driver1.GetPOV() == 90)
     {
         swerveDrive->ResetYaw();
         odometry->ResetPose(frc::Pose2d(18_in, 15.5_in, frc::Rotation2d(0_deg)));
@@ -560,7 +560,6 @@ void Robot::SeccondDriveAim()
     }
     else if (driver2.GetPOV() != -1)
     {
-        std::cout << "LAG!\n";
         isPreparingShooting = false;
     }
 

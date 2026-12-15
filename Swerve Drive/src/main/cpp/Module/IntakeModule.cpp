@@ -85,8 +85,8 @@ namespace Modules
             }
             case State::Intaking:
             {
-                frontIntakeMotor->Set(1);
-                backIntakeMotor->Set(1);
+                frontIntakeMotor->Set(0.65);
+                backIntakeMotor->Set(0.65);
                 basketMotor->Set(0);
                 
                 break;
@@ -109,8 +109,8 @@ namespace Modules
             }
             case State::IntakeAndShoot:
             {
-                frontIntakeMotor->Set(0.75);
-                 backIntakeMotor->Set(0.75);
+                frontIntakeMotor->Set(0.5);
+                 backIntakeMotor->Set(0.5);
                 basketMotor->Set(0.8);
 
                 break;
