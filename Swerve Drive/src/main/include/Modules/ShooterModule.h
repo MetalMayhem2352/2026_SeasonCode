@@ -10,6 +10,9 @@
 #include <networktables/NetworkTable.h>
 #include <networktables/NetworkTableInstance.h>
 
+#include "Sim/BananaSimRecorder.h"
+#include "Sim/BananaSimRecorderCTRE.h"
+
 namespace Modules
 {
     class ShooterModule
@@ -63,6 +66,8 @@ namespace Modules
             State GetState();
 
             void MoveHood(float angle);
+            
+            void RegisterRecorder(bs::BananaSimRecorder& recorder);
         private:
             
         

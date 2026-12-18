@@ -8,6 +8,9 @@
 #include <ctre/phoenix6/TalonFX.hpp>
 #include <frc/Timer.h>
 
+#include "Sim/BananaSimRecorder.h"
+#include "Sim/BananaSimRecorderCTRE.h"
+
 namespace Modules
 {
     class FunnelModule
@@ -35,6 +38,6 @@ namespace Modules
 
             State GetState();
         
-
+            void RegisterRecorder(bs::BananaSimRecorder& recorder);
     };
 }

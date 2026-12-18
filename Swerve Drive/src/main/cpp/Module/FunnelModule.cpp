@@ -40,4 +40,9 @@ namespace Modules
     {
         return currentState;
     }
+
+    void FunnelModule::RegisterRecorder(bs::BananaSimRecorder& recorder)
+    {
+        bs::ctre::AddRoller(recorder, "Funnel", *funnelMotor);
+    }
 }

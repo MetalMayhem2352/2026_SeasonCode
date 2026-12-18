@@ -122,4 +122,15 @@ namespace Modules
         return currentState;
     }
 
+    void ShooterModule::RegisterRecorder(bs::BananaSimRecorder& recorder)
+    {
+        bs::ctre::AddFlywheel(recorder, "ShooterFlywheel", *shooterMotor);
+        recorder.AddArm("Hood", [this] {
+            const double angleRad = hoodServo.GetAngle() * std::numbers::pi / 180.0;
+            return bs::MechSample{
+                .command = {bs::ControlMode::PositionVoltage, angleRad},
+                .position = angleRad};  // commanded angle; volts/current stay NaN
+        });
+    }
+
 }

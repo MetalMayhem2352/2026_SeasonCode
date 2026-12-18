@@ -37,10 +37,19 @@ Robot::Robot()
 
     swerveDrive->ResetYaw();
 
-    m_calibration.Bind(swerveDrive, odometry, funnelModule, intakeModule,
-                   shooterModule, turretModule, basketModule);
+    m_recorder.AddBattery();
 
-    m_calibration.Init();
+    bs::ctre::AddSwerve(m_recorder, "Swerve", swerveDrive);
+    m_recorder.SetPoseSource([this] { return odometry->GetPose(); });
+    
+    intakeModule->RegisterRecorder(m_recorder);
+    shooterModule->RegisterRecorder(m_recorder);
+    funnelModule->RegisterRecorder(m_recorder);
+    turretModule->RegisterRecorder(m_recorder);
+    
+    m_recorder.AddLimelight("limelight-front");
+    
+    m_recorder.Start();
 }
 
 Robot::~Robot() 
@@ -61,14 +70,13 @@ Robot::~Robot()
 
 void Robot::RobotPeriodic() 
 {
-    m_calibration.Periodic();
+    m_recorder.Update();
 
     networkTableModule->Update();
 }
 
 void Robot::DisabledInit() 
 {
-    m_calibration.DisabledInit();
 }
 
 void Robot::DisabledPeriodic() 
@@ -132,6 +140,7 @@ void Robot::TeleopPeriodic()
 
     // ################################################ EDIT DRIVER HERE ################################################
 
+    // BryceDrive();
     BryceDrivePS4();
     
 

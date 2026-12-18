@@ -17,8 +17,12 @@ namespace Modules
         backIntakeMotor->GetConfigurator().Apply(Constants::Intake::backIntakeMotorConfig);
         basketMotor->GetConfigurator().Apply(Constants::Intake::basketIntakeMotorConfig);
 
+        leftPivotMotor->GetConfigurator().Apply(Constants::Intake::leftPivotMotorConfig);
+        rightPivotMotor->GetConfigurator().Apply(Constants::Intake::rightPivotMotorConfig);
+
         pivotPIDTimer = new Core::Timer();
         pivotPIDController = new Core::PIDController(Constants::Intake::PIVOT_PID_CONFIG);
+        
     }
 
     IntakeModule::~IntakeModule()
@@ -132,4 +136,14 @@ namespace Modules
         return currentPivotState;
     }
 
+    void IntakeModule::RegisterRecorder(bs::BananaSimRecorder& recorder)
+    {
+        // Leader is a reference, followers are pointers — dereference a
+        // pointer-held leader, pass pointer-held followers as-is.
+        bs::ctre::AddArm(recorder, "IntakePivot", *leftPivotMotor,
+                        {{rightPivotMotor, true}});  // right mirrored vs left
+        bs::ctre::AddRoller(recorder, "FrontIntake", *frontIntakeMotor);
+        bs::ctre::AddRoller(recorder, "BackIntake", *backIntakeMotor);
+        bs::ctre::AddRoller(recorder, "BasketRollers", *basketMotor);
+    }
 }

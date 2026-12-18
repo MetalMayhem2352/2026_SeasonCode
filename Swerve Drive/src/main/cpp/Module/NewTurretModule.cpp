@@ -137,5 +137,11 @@ namespace Modules
         return targetAngle + robotPosition.Rotation().Degrees().value();
     }
 
+
+	void NewTurretModule::RegisterRecorder(bs::BananaSimRecorder& recorder)
+    {
+        bs::ctre::AddArm(recorder, "Turret", *turret_motor);
+    }
+
 }
 

@@ -11,6 +11,9 @@
 #include <networktables/NetworkTable.h>
 #include <networktables/NetworkTableInstance.h>
 
+#include "Sim/BananaSimRecorder.h"
+#include "Sim/BananaSimRecorderCTRE.h"
+
 namespace Modules
 {
 	class NewTurretModule 
@@ -68,6 +71,9 @@ namespace Modules
 			double GetTargetDistance();
 			
 			void Rotate(double angle);
+			
+            void RegisterRecorder(bs::BananaSimRecorder& recorder);
+
 		private:
             
 			double GetTurretPosition();

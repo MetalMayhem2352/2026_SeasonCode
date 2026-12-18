@@ -7,6 +7,9 @@
 #include <ctre/phoenix6/TalonFX.hpp>
 #include <frc/DutyCycleEncoder.h>
 
+#include "Sim/BananaSimRecorder.h"
+#include "Sim/BananaSimRecorderCTRE.h"
+
 
 namespace Modules
 {
@@ -60,6 +63,9 @@ namespace Modules
 
             void SetPivot(PivotState);
             PivotState GetPivotState();
+
+
+            void RegisterRecorder(bs::BananaSimRecorder& recorder);
 
         private:
         

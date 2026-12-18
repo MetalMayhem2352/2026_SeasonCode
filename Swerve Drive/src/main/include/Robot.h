@@ -19,7 +19,8 @@
 #include "Modules/NetworkTableModule.h"
 #include "Modules/BasketModule.h"
 
-#include "Sim/RobotCalibration.h"
+#include "Sim/BananaSimRecorder.h"
+#include "Sim/BananaSimRecorderCTRE.h"
 
 
 class Robot : public frc::TimedRobot 
@@ -75,7 +76,7 @@ class Robot : public frc::TimedRobot
 
 
         
-        RobotCalibration m_calibration;
+        bs::BananaSimRecorder m_recorder{"Raven2026"};;
 
     public:
         Robot();
