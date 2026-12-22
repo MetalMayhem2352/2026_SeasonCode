@@ -48,6 +48,7 @@ class Robot : public frc::TimedRobot
         double goalAngle;
 
         Core::Timer* timer;
+        bool isShootingPressed;
         bool isPreparingShooting;
         bool isShooting;
         
@@ -110,7 +111,6 @@ class Robot : public frc::TimedRobot
         void SeccondDriveAim();
 
         void Test2();
-
 
         void BumpAuto();
         void TrenchAuto();

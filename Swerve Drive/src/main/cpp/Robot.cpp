@@ -39,7 +39,7 @@ Robot::Robot()
 
     m_recorder.AddBattery();
 
-    bs::ctre::AddSwerve(m_recorder, "Swerve", swerveDrive);
+    bs::ctre::AddSwerve(m_recorder, "Swerve", swerveDrive->GetDrivetrain());
     m_recorder.SetPoseSource([this] { return odometry->GetPose(); });
     
     intakeModule->RegisterRecorder(m_recorder);
@@ -47,7 +47,7 @@ Robot::Robot()
     funnelModule->RegisterRecorder(m_recorder);
     turretModule->RegisterRecorder(m_recorder);
     
-    m_recorder.AddLimelight("limelight-front");
+    m_recorder.AddLimelight("limelight-main");
     
     m_recorder.Start();
 }
@@ -70,13 +70,24 @@ Robot::~Robot()
 
 void Robot::RobotPeriodic() 
 {
-    m_recorder.Update();
+    m_recorder.Update();    
 
     networkTableModule->Update();
 }
 
 void Robot::DisabledInit() 
 {
+    turretModule->UpdateState(turretModule->Idle);
+
+    funnelModule->UpdateState(funnelModule->Idle);
+
+    intakeModule->SetPivot(intakeModule->IdleMotors);
+    intakeModule->UpdateState(intakeModule->Idle);
+
+    shooterModule->Stop();
+    isShootingPressed = false;
+    isPreparingShooting = false;
+    isShooting = false;
 }
 
 void Robot::DisabledPeriodic() 
@@ -140,8 +151,8 @@ void Robot::TeleopPeriodic()
 
     // ################################################ EDIT DRIVER HERE ################################################
 
-    // BryceDrive();
-    BryceDrivePS4();
+    BryceDrive();
+    // BryceDrivePS4();
     
 
     SeccondDriveAim();
@@ -165,9 +176,11 @@ void Robot::TestInit()
 void Robot::TestPeriodic() 
 {
     timer->Update();
-    turretModule->Rotate(45.0);
 
-    // turretModule->Update(timer->GetDeltaTime());
+    BryceDrive();
+    // BryceDrivePS4();
+    
+    // intakeModule->Update();
 }
 
 void Robot::TestExit() 
@@ -219,10 +232,59 @@ void Robot::Test2()
 
 void Robot::BryceDrive() 
 {
+    /*
     // Read joystick (example: left stick for translation, right X for rotation)
     x = -driver1.GetRawAxis(0); // strafe
     y = -driver1.GetRawAxis(1);  // forward
     rotation = -driver1.GetRawAxis(4); // rotation input
+    */
+    
+    float x = 0;
+    float y = 0;
+    
+    rotation = -driver1.GetRawAxis(4); // rotation input
+
+    if (driver1.GetPOV() == 0)
+    {
+        y = 1;
+        x = 0;
+    }
+    else if (driver1.GetPOV() == 45)
+    {
+        y = 0.7;
+        x = -0.7;
+    }
+    else if (driver1.GetPOV() == 90)
+    {
+        y = 0;
+        x = -1;
+    }
+    else if (driver1.GetPOV() == 135)
+    {
+        y = -0.7;
+        x = -0.7;
+    }
+    else if (driver1.GetPOV() == 180)
+    {
+        y = -1;
+        x = 0;
+    }
+    else if (driver1.GetPOV() == 225)
+    {
+        y = -0.7;
+        x = 0.7;
+    }
+    else if (driver1.GetPOV() == 270)
+    {
+        y = 0;
+        x = 1;
+    }
+    else if (driver1.GetPOV() == 315)
+    {
+        y = 0.7;
+        x = 0.7;
+    }
+
 
     swerveDrive->Move(x, y, rotation);
     
@@ -230,12 +292,21 @@ void Robot::BryceDrive()
 
     if (driver1.GetRawButtonPressed(3))
     {
-        isPreparingShooting = true;
+        if (!isShootingPressed)
+        {
+            isShootingPressed = true;
+            isPreparingShooting = !isPreparingShooting;
+        }
+    }
+    else
+    {
+        isShootingPressed = false;
     }
 
 
     // RIght Bottom Pattle: Intake Out
-    if (driver1.GetPOV() == 90)
+    // if (driver1.GetPOV() == 90)
+    if (driver1.GetRawButtonPressed(8))
     {
         swerveDrive->ResetYaw();
         odometry->ResetPose(frc::Pose2d(18_in, 15.5_in, frc::Rotation2d(0_deg)));
@@ -338,7 +409,15 @@ void Robot::BryceDrivePS4()
 
     if (driver1.GetRawButtonPressed(3))
     {
-        isPreparingShooting = true;
+        if (!isShootingPressed)
+        {
+            isShootingPressed = true;
+            isPreparingShooting = !isPreparingShooting;
+        }
+    }
+    else
+    {
+        isShootingPressed = false;
     }
 
 

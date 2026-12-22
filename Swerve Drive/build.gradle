@@ -47,6 +47,8 @@ wpi.sim.envVar("HALSIM_EXTENSIONS", "${buildDir}\\..\\halsim_bananasim.dll;${bui
 wpi.sim.envVar("HALSIMWS_HOST", "127.0.0.1")
 wpi.sim.envVar("HALSIMWS_PORT", "3300")
 wpi.sim.addWebsocketsClient().defaultEnabled = true
+wpi.sim.envVar("BANANASIM_LOCKSTEP", "1")
+wpi.sim.envVar("BANANASIM_SHM_NAME", "Local\\BananaSimSharedStateV4_fleet_0")
 
 // Default enable simgui
 wpi.sim.addGui().defaultEnabled = true

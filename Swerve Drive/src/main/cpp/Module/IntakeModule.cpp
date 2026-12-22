@@ -64,7 +64,7 @@ namespace Modules
         {
             double pivotPower = pivotPIDController->Calculate(pivotEncoder.Get(), targetPivotPosition, pivotPIDTimer->GetDeltaTime());
 
-            leftPivotMotor->Set(-pivotPower);
+            leftPivotMotor->Set(pivotPower);
             rightPivotMotor->Set(pivotPower);
         }
         else
@@ -72,6 +72,8 @@ namespace Modules
             leftPivotMotor->Set(0);
             rightPivotMotor->Set(0);
         }
+
+        std::cout << "pivotEncoder.Get(): " << pivotEncoder.Get() << "\n";
     }
 
     void IntakeModule::UpdateState(State newState)
@@ -144,6 +146,6 @@ namespace Modules
                         {{rightPivotMotor, true}});  // right mirrored vs left
         bs::ctre::AddRoller(recorder, "FrontIntake", *frontIntakeMotor);
         bs::ctre::AddRoller(recorder, "BackIntake", *backIntakeMotor);
-        bs::ctre::AddRoller(recorder, "BasketRollers", *basketMotor);
+        bs::ctre::AddRoller(recorder, "BottomBasket", *basketMotor);
     }
 }

@@ -93,13 +93,13 @@ namespace Constants
             ctre::phoenix6::configs::TalonFXConfiguration{commonConfigs}
             .WithMotorOutput(
                 ctre::phoenix6::configs::MotorOutputConfigs{commonConfigs.MotorOutput}
-                .WithInverted(ctre::phoenix6::signals::InvertedValue::Clockwise_Positive)
+                .WithInverted(ctre::phoenix6::signals::InvertedValue::CounterClockwise_Positive)
         );
         static constexpr ctre::phoenix6::configs::TalonFXConfiguration rightPivotMotorConfig =
             ctre::phoenix6::configs::TalonFXConfiguration{commonConfigs}
             .WithMotorOutput(
                 ctre::phoenix6::configs::MotorOutputConfigs{commonConfigs.MotorOutput}
-                .WithInverted(ctre::phoenix6::signals::InvertedValue::CounterClockwise_Positive)
+                .WithInverted(ctre::phoenix6::signals::InvertedValue::Clockwise_Positive)
         );
         
         static constexpr ctre::phoenix6::configs::TalonFXConfiguration frontIntakeMotorConfig =

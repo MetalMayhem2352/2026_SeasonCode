@@ -124,7 +124,7 @@ namespace Modules
 
     void ShooterModule::RegisterRecorder(bs::BananaSimRecorder& recorder)
     {
-        bs::ctre::AddFlywheel(recorder, "ShooterFlywheel", *shooterMotor);
+        bs::ctre::AddFlywheel(recorder, "Flywheel", *shooterMotor);
         recorder.AddArm("Hood", [this] {
             const double angleRad = hoodServo.GetAngle() * std::numbers::pi / 180.0;
             return bs::MechSample{
